@@ -10,7 +10,7 @@ class TaskController:
 
     def add_task(self, args):
         if not args.start_date:
-            now = date.today().isocalendar()
+            now = date.today().isoformat()
             args.start_date =now
 
         task =Task(args.title, args.description, args.start_date, args.end_date, args.done)
@@ -56,7 +56,7 @@ class TaskController:
                 due_date =self.due_date(task['start_date'], task['end_date'])
             else:
                 due_date ='Open'
-                formatted_tasks.append({'no': number,**task,'due_date':due_date})
+            formatted_tasks.append({'no': number,**task,'due_date':due_date})
         print(tabulate(formatted_tasks, headers='keys'))
 
     def display(self,args):
